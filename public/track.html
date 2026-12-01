@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Suivi de commande</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1 id="title">Suivi de commande</h1>
+      <span id="connection" class="connection">Connexion…</span>
+    </header>
+    <main>
+      <section>
+        <dl>
+          <dt>Statut</dt>
+          <dd id="status"></dd>
+          <dt>Produit</dt>
+          <dd id="product"></dd>
+          <dt>Quantité</dt>
+          <dd id="quantity"></dd>
+          <dt>Passée le</dt>
+          <dd id="created-at"></dd>
+        </dl>
+        <ol id="timeline" class="timeline">
+          <li data-status="preparing">En préparation</li>
+          <li data-status="shipped">Expédiée</li>
+          <li data-status="delivered">Livrée</li>
+        </ol>
+        <p id="message" class="message"></p>
+      </section>
+
+      <section>
+        <h2>Événements reçus</h2>
+        <ul id="log" class="log"></ul>
+      </section>
+
+      <a href="/">← Retour aux commandes</a>
+    </main>
+    <script type="module" src="/js/track.js"></script>
+  </body>
+</html>

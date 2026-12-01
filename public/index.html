@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Boutique - Commandes</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Boutique</h1>
+      <span id="connection" class="connection">Connexion…</span>
+    </header>
+    <main>
+      <section>
+        <h2>Produits</h2>
+        <table>
+          <thead>
+            <tr><th>#</th><th>Produit</th><th>Stock</th></tr>
+          </thead>
+          <tbody id="products"></tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>Nouvelle commande</h2>
+        <form id="order-form">
+          <label>Client <select name="userId" id="users"></select></label>
+          <label>Produit <select name="productId" id="product-select"></select></label>
+          <label>Quantité <input name="quantity" type="number" min="1" value="1" /></label>
+          <button type="submit">Commander</button>
+        </form>
+        <p id="message" class="message"></p>
+      </section>
+
+      <section>
+        <h2>Commandes</h2>
+        <table>
+          <thead>
+            <tr><th>#</th><th>Client</th><th>Produit</th><th>Qté</th><th>Statut</th><th></th></tr>
+          </thead>
+          <tbody id="orders"></tbody>
+        </table>
+      </section>
+    </main>
+    <script type="module" src="/js/index.js"></script>
+  </body>
+</html>
