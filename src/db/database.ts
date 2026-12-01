@@ -17,7 +17,8 @@ export async function initDatabase(): Promise<void> {
     products: toCollection(seedProducts),
     orders: {},
     deliveries: {},
-    sequences: { orders: 0 },
+    events: {},
+    sequences: { orders: 0, events: 0 },
   };
 
   await db.push("/", initial);

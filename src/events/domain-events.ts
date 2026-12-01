@@ -14,6 +14,8 @@ export type StockEvent = {
 
 export type DomainEvent = OrderEvent | StockEvent;
 
+export type StoredEvent = DomainEvent & { id: number };
+
 export function isOrderEvent(event: DomainEvent): event is OrderEvent {
   return event.type !== "stock.updated";
 }

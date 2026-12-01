@@ -26,5 +26,5 @@ orderRouter.patch("/:id", async (req, res) => {
 
 orderRouter.get("/:id/stream", async (req, res) => {
   const order = await orderService.get(parseId(req.params.id));
-  sseHub.subscribe(res, (event) => isOrderEvent(event) && event.order.id === order.id);
+  await sseHub.subscribe(req, res, (event) => isOrderEvent(event) && event.order.id === order.id);
 });

@@ -1,4 +1,5 @@
 import type { Order, Product, User } from "../domain/types.js";
+import type { StoredEvent } from "../events/domain-events.js";
 
 export type Collection<T> = Record<string, T>;
 
@@ -12,5 +13,6 @@ export type Schema = {
   products: Collection<Product>;
   orders: Collection<Order>;
   deliveries: Collection<Delivery>;
-  sequences: { orders: number };
+  events: Collection<StoredEvent>;
+  sequences: { orders: number; events: number };
 };
