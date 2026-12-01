@@ -1,6 +1,8 @@
 import { Router } from "express";
 import { parseCreateOrder, parseId, parseStatusUpdate } from "../../domain/order-input.js";
+import { isOrderEvent } from "../../events/domain-events.js";
 import { orderService } from "../../services/order.service.js";
+import { sseHub } from "../../sse/sse-hub.js";
 
 export const orderRouter = Router();
 
@@ -20,4 +22,9 @@ orderRouter.post("/", async (req, res) => {
 orderRouter.patch("/:id", async (req, res) => {
   const id = parseId(req.params.id);
   res.json(await orderService.updateStatus(id, parseStatusUpdate(req.body)));
+});
+
+orderRouter.get("/:id/stream", async (req, res) => {
+  const order = await orderService.get(parseId(req.params.id));
+  sseHub.subscribe(res, (event) => isOrderEvent(event) && event.order.id === order.id);
 });
