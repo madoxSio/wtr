@@ -16,6 +16,7 @@ export async function initDatabase(): Promise<void> {
     users: toCollection(seedUsers),
     products: toCollection(seedProducts),
     orders: {},
+    deliveries: {},
     sequences: { orders: 0 },
   };
 

@@ -20,6 +20,11 @@ export class CollectionRepository<T extends { id: number }> {
     return item;
   }
 
+  async remove(id: number): Promise<void> {
+    const itemPath = this.itemPath(id);
+    if (await db.exists(itemPath)) await db.delete(itemPath);
+  }
+
   private itemPath(id: number): string {
     return `${this.path}/${id}`;
   }
