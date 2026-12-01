@@ -1,0 +1,31 @@
+{
+  "name": "wtr",
+  "version": "1.0.0",
+  "description": "Suivi de commandes en temps réel avec Server-Sent Events",
+  "type": "module",
+  "main": "dist/server.js",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/madoxSio/wtr.git"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.3.0",
+    "node-json-db": "^2.6.2"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
